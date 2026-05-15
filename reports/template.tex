@@ -1,0 +1,156 @@
+\documentclass[11pt]{article}
+
+% --- Top-conference style (NeurIPS/ICML/ICLR/CVPR compatible) ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{listings}
+
+% --- Metadata ---
+\title{Reproduction Review: \texttt{<Paper Title>}}
+\author{Claude Code — Paper Reproduction Factory}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+% ============================================================
+\section{Abstract}
+% ============================================================
+
+One-paragraph summary of (a) what the paper claims, (b) the core method,
+and (c) the outcome of this reproduction effort.
+
+% ============================================================
+\section{Paper Classification}
+% ============================================================
+
+\begin{itemize}
+    \item \textbf{Type:} <CV / NLP / Multimodal / Speech / RL / Graph / Theory / Systems>
+    \item \textbf{Sub-type:} <e.g., Object Detection, Language Modeling>
+    \item \textbf{Keywords:} <comma-separated>
+    \item \textbf{Reproduction Paradigm:} <1-sentence description>
+\end{itemize}
+
+% ============================================================
+\section{Agent's Efforts}
+% ============================================================
+
+\subsection*{Pages Processed}
+\begin{itemize}
+    \item Total pages read: \texttt{<N>}
+    \item Key pages: \texttt{<page numbers with core algorithm descriptions>}
+\end{itemize}
+
+\subsection*{Modules Written}
+\begin{lstlisting}[language=Python, caption={Extracted files}]
+paper/<id>/core/model.py        — Core architecture
+paper/<id>/core/loss.py         — Loss function
+paper/<id>/core/train_step.py   — Single training step
+\end{lstlisting}
+
+\subsection*{Challenges Encountered}
+\begin{itemize}
+    \item \texttt{<e.g., Ambiguous notation in Eq. 3>}
+    \item \texttt{<e.g., Missing hyperparameter defaults>}
+\end{itemize}
+
+% ============================================================
+\section{Logical Mapping}
+% ============================================================
+
+\subsection*{Data Flow Diagram}
+\begin{verbatim}
+Input [B, C, H, W]
+  │
+  ├─ Backbone ──→ Feature Map [B, D, H', W']
+  │
+  ├─ Neck ──────→ Multi-scale Features
+  │
+  ├─ Head ──────→ Predictions [B, N, num_classes + 4]
+  │
+  └─ Loss ──────→ Scalar
+\end{verbatim}
+
+\subsection*{Tensor Trace}
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Operation} & \textbf{Input Shape} & \textbf{Output Shape} \\
+\midrule
+Input image        & $[B, 3, 224, 224]$ & \\
+Stem conv          & $[B, 3, 224, 224]$ & $[B, 64, 112, 112]$ \\
+Stage 1            & $[B, 64, 112, 112]$ & $[B, 128, 56, 56]$ \\
+\ldots             & \ldots & \ldots \\
+Output logits      & $[B, D]$ & $[B, C]$ \\
+Loss               & $[B, C], [B]$ & scalar \\
+\bottomrule
+\end{tabular}
+\caption{Tensor shapes through the network.}
+\end{table}
+
+\subsection*{Novel Components (Paper's Contribution)}
+\begin{enumerate}
+    \item \texttt{<Novel attention mechanism>} — Eq. 4–6
+    \item \texttt{<Custom loss term>} — Eq. 12
+\end{enumerate}
+
+\subsection*{Standard Components}
+\begin{itemize}
+    \item BatchNorm, ReLU, Adam optimizer, linear warmup
+\end{itemize}
+
+% ============================================================
+\section{Core Code}
+% ============================================================
+
+The extracted implementation lives in \texttt{paper/<id>/core/}.
+A single end-to-end test can be run:
+
+\begin{lstlisting}[language=bash]
+cd paper/<id>/core && python run_test.py
+\end{lstlisting}
+
+% ============================================================
+\section{Bottlenecks \& Unresolvable Details}
+% ============================================================
+
+\begin{enumerate}
+    \item \textbf{Missing initialization scheme:} The paper mentions
+    ``standard initialization'' without specifics. Defaulted to
+    \texttt{kaiming\_uniform\_}.
+    \item \textbf{Ambiguous notation in Eq. 7:} The summation range
+    is unclear. Assumed $i \in \{1, \ldots, N\}$.
+    \item \textbf{Hyperparameter not reported:} Weight decay value
+    not listed. Set to $10^{-4}$ following common practice.
+\end{enumerate}
+
+% ============================================================
+\section{Reproducibility Score}
+% ============================================================
+
+\begin{center}
+\framebox[0.3\textwidth]{
+    \textbf{\Large <1–5> / 5}
+}
+\end{center}
+
+\vspace{0.5em}
+\textbf{Rationale:} <2–3 sentences explaining the score.>
+
+Scale reference:
+\begin{description}[labelindent=0pt, itemindent=1em]
+    \item[5] Fully reproducible — all details provided, code runs with zero guesswork.
+    \item[4] Minor issues — 1–2 hyperparameters missing, no impact on core logic.
+    \item[3] Moderate issues — key equations ambiguous but resolvable with assumptions.
+    \item[2] Major gaps — critical component underspecified, code may diverge.
+    \item[1] Not reproducible — essential details missing, implementation is guesswork.
+\end{description}
+
+\end{document}
